@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Material / Space — plain browser JavaScript (no bundler, no framework)
+   Where Can I Find — plain browser JavaScript (no bundler, no framework)
    All DOM text is inserted with textContent. Never innerHTML for user data.
    ========================================================================== */
 (function () {

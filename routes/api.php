@@ -5,6 +5,8 @@ use App\Http\Controllers\Api\V1\Admin\AuthController as ApiAdminAuthController;
 use App\Http\Controllers\Api\V1\AuthController as ApiAuthController;
 use App\Http\Controllers\Api\V1\CatalogController as ApiCatalogController;
 use App\Http\Controllers\Api\V1\ConversationController as ApiConversationController;
+use App\Http\Controllers\Api\V1\LegalController as ApiLegalController;
+use App\Http\Controllers\Web\LegalController as WebLegalController;
 use App\Http\Controllers\Api\V1\NotificationController as ApiNotificationController;
 use App\Http\Controllers\Api\V1\Shop\ProductController as ApiShopProductController;
 use App\Http\Controllers\Api\V1\Shop\ShopController as ApiShopController;
@@ -16,6 +18,10 @@ Route::prefix('v1')->group(function () {
     */
     Route::post('/auth/otp/request', [ApiAuthController::class, 'requestOtp'])->name('api.auth.otp.request');
     Route::post('/auth/otp/verify', [ApiAuthController::class, 'verifyOtp'])->name('api.auth.otp.verify');
+
+    Route::get('/privacy-policies', [ApiLegalController::class, 'privacyPolicies']);
+    Route::get('/privacy-policies/{audience}', [ApiLegalController::class, 'privacyPolicy'])
+        ->whereIn('audience', WebLegalController::AUDIENCES);
 
     Route::get('/categories', [ApiCatalogController::class, 'categories']);
     Route::get('/categories/{category}/subcategories', [ApiCatalogController::class, 'subcategories']);
@@ -37,11 +43,13 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/auth/logout', [ApiAuthController::class, 'logout']);
         Route::get('/me', [ApiAuthController::class, 'me']);
+        Route::delete('/me', [ApiAuthController::class, 'deleteAccount']);
 
-        // Shop onboarding and status remain reachable for restricted accounts.
+        // Shop onboarding, status and deletion remain reachable for restricted accounts.
         Route::get('/shop/name-availability', [ApiShopController::class, 'nameAvailability']);
         Route::post('/shop/registration', [ApiShopController::class, 'register']);
         Route::get('/shop/status', [ApiShopController::class, 'status']);
+        Route::delete('/shop/account', [ApiShopController::class, 'deleteAccount']);
 
         Route::post('/client/conversations', [ApiConversationController::class, 'store']);
         Route::get('/client/conversations', [ApiConversationController::class, 'index']);

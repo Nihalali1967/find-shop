@@ -10,6 +10,7 @@ use App\Http\Controllers\Web\Client\AuthController as ClientAuthController;
 use App\Http\Controllers\Web\Client\CatalogController;
 use App\Http\Controllers\Web\Client\ChatController as ClientChatController;
 use App\Http\Controllers\Web\Client\NotificationController as ClientNotificationController;
+use App\Http\Controllers\Web\LegalController;
 use App\Http\Controllers\Web\Shop\AuthController as ShopAuthController;
 use App\Http\Controllers\Web\Shop\ChatController as ShopChatController;
 use App\Http\Controllers\Web\Shop\ClaimController;
@@ -27,6 +28,16 @@ Scramble::registerApi('api', [
     'api_path' => 'api/v1',
     'middleware' => ['web'],
 ]);
+
+/*
+|--------------------------------------------------------------------------
+| Public legal pages (no authentication)
+|--------------------------------------------------------------------------
+*/
+Route::get('/privacy-policy', [LegalController::class, 'index'])->name('legal.privacy');
+Route::get('/privacy-policy/{audience}', [LegalController::class, 'show'])
+    ->whereIn('audience', LegalController::AUDIENCES)
+    ->name('legal.privacy.show');
 
 /*
 |--------------------------------------------------------------------------

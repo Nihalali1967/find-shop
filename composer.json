@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "nihalali1967/where-can-i-find",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Where Can I Find - building materials marketplace.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {

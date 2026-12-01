@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'brand' => env('MARKETPLACE_BRAND', 'Material / Space'),
+    'brand' => env('MARKETPLACE_BRAND', 'Where Can I Find'),
 
     'currency' => [
         'code' => 'INR',
@@ -42,5 +42,10 @@ return [
     'chat' => [
         'max_message_length' => 2000,
         'poll_interval_ms' => 5000,
+    ],
+
+    'legal' => [
+        'contact_email' => env('PRIVACY_CONTACT_EMAIL', 'privacy@example.com'),
+        'privacy_updated_at' => env('PRIVACY_UPDATED_AT', '2026-12-01'),
     ],
 ];

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', config('marketplace.brand'))</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
     <link rel="stylesheet" href="{{ asset('assets/marketplace.css') }}">
     @stack('head')
 </head>
@@ -14,7 +15,7 @@
 <header class="public-nav">
     <div class="wrap">
         <a class="brand" href="{{ route('client.home') }}">
-            <span class="mark" aria-hidden="true">M</span>
+            <img class="mark" src="{{ asset('assets/logo.png') }}" alt="" aria-hidden="true">
             <span>{{ config('marketplace.brand') }}</span>
         </a>
 
@@ -68,7 +69,11 @@
 <footer class="wrap" style="padding:34px 20px 50px;color:var(--muted);font-size:.84rem">
     <div class="flex between wrap-gap center">
         <span>{{ config('marketplace.brand') }} — product discovery and direct shop enquiry. No checkout in this release.</span>
-        <span>Demo data is fictional.</span>
+        <span>
+            <a href="{{ route('legal.privacy') }}">Privacy policy</a>
+            <span aria-hidden="true">·</span>
+            Demo data is fictional.
+        </span>
     </div>
 </footer>
 

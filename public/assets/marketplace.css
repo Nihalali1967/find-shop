@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Material / Space — plain CSS design system (no Node, no Tailwind build)
+   Where Can I Find — plain CSS design system (no Node, no Tailwind build)
    Portals: client (public shell), shop panel, admin panel
    ========================================================================== */
 
@@ -1757,4 +1757,36 @@ table.table tbody tr:last-child td {
 
 @media print {
     .panel-side, .public-nav, .chat-compose, .btn { display: none !important; }
+}
+
+/* ---------- Legal / privacy pages ---------- */
+.legal-page { padding-top: 28px; padding-bottom: 40px; max-width: 860px; }
+.legal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.legal-tabs a {
+    padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+    color: var(--ink); text-decoration: none; font-size: .9rem; background: var(--white);
+}
+.legal-tabs a.is-active { background: var(--forest); border-color: var(--forest); color: #fff; }
+.legal-prose { line-height: 1.65; color: var(--ink); }
+.legal-prose h1 { font-size: 1.8rem; margin: 0 0 4px; }
+.legal-prose h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+.legal-prose h3 { font-size: 1rem; margin: 16px 0 6px; }
+.legal-prose ul { padding-left: 20px; margin: 8px 0; }
+.legal-prose li { margin-bottom: 6px; }
+.legal-meta { color: var(--muted); font-size: .88rem; margin: 0 0 18px; }
+.legal-index { display: grid; gap: 14px; margin-top: 18px; }
+.legal-index-item { display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none; }
+.legal-index-item:hover { border-color: var(--line-strong); }
+.legal-index-link { color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+
+/* Brand logo (image mark) */
+.brand img.mark {
+    background: var(--white, #fff);
+    object-fit: contain;
+    padding: 3px;
+    flex-shrink: 0;
+}
+.auth-card .brand img.mark {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .08);
 }

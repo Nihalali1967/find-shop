@@ -1,4 +1,4 @@
-# Material / Space — marketplace conventions
+# Where Can I Find — marketplace conventions
 
 Laravel 13 / PHP 8.3+ marketplace: client catalog, shop panel and admin console.
 No Node.js, npm, Vue, React, Tailwind build or Vite. Front-end assets are plain CSS

@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Sign in') · {{ config('marketplace.brand') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
     <link rel="stylesheet" href="{{ asset('assets/marketplace.css') }}">
 </head>
 <body>
 <div class="auth-shell">
     <div class="auth-card">
         <a class="brand" href="{{ route('client.home') }}">
-            <span class="mark" aria-hidden="true">M</span>
+            <img class="mark" src="{{ asset('assets/logo.png') }}" alt="" aria-hidden="true">
             <span>{{ config('marketplace.brand') }}</span>
         </a>
 
@@ -41,6 +42,14 @@
             <a href="{{ route('shop.login') }}">Shop panel</a>
             <span aria-hidden="true">·</span>
             <a href="{{ route('admin.login') }}">Admin</a>
+            <span aria-hidden="true">·</span>
+            @if (request()->routeIs('shop.*'))
+                <a href="{{ route('legal.privacy.show', 'shop-owner') }}">Privacy</a>
+            @elseif (request()->routeIs('admin.*'))
+                <a href="{{ route('legal.privacy.show', 'admin') }}">Privacy</a>
+            @else
+                <a href="{{ route('legal.privacy.show', 'user') }}">Privacy</a>
+            @endif
         </p>
     </div>
 </div>

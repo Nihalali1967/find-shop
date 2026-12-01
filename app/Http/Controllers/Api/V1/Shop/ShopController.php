@@ -7,6 +7,7 @@ use App\Http\Requests\ShopRegistrationRequest;
 use App\Models\Conversation;
 use App\Models\Product;
 use App\Models\Shop;
+use App\Services\Account\AccountDeletionService;
 use App\Services\Chat\ChatService;
 use App\Services\Shops\ShopService;
 use Illuminate\Http\JsonResponse;
@@ -114,5 +115,35 @@ class ShopController extends Controller
         $shop->fill($data)->save();
 
         return response()->json(['data' => $shop->only(['id', 'name', 'locality', 'pincode', 'address', 'latitude', 'longitude'])]);
+    }
+
+    /**
+     * Permanently delete the authenticated owner's shop
+     *
+     * Deletes the shop with its products, images and conversations, and revokes
+     * shop-app tokens. The owner's customer account is kept; use DELETE /me to
+     * remove that too. Available to inactive/suspended shops as well.
+     *
+     * @bodyParam confirm boolean required Must be true. Example: true
+     * @bodyParam reason string optional Why the shop is being deleted (max 500 chars). Example: Closing the business
+     * @response 200 {"data": {"deleted": true}}
+     * @response 404 {"message": "No shop is linked to this account.", "code": "SHOP_MISSING"}
+     */
+    public function deleteAccount(Request $request, AccountDeletionService $accounts): JsonResponse
+    {
+        $data = $request->validate([
+            'confirm' => ['required', 'accepted'],
+            'reason' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $shop = Shop::withTrashed()->where('owner_id', $request->user()->id)->first();
+
+        if (! $shop) {
+            return response()->json(['message' => 'No shop is linked to this account.', 'code' => 'SHOP_MISSING'], 404);
+        }
+
+        $accounts->deleteShop($shop, $data['reason'] ?? null, $request->ip());
+
+        return response()->json(['data' => ['deleted' => true]]);
     }
 }

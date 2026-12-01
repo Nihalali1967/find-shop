@@ -12,6 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Shop panel') · {{ config('marketplace.brand') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
     <link rel="stylesheet" href="{{ asset('assets/marketplace.css') }}">
     @stack('head')
 </head>
@@ -21,7 +22,7 @@
 <div class="panel">
     <aside class="panel-side">
         <a class="brand" href="{{ route('shop.dashboard') }}">
-            <span class="mark" aria-hidden="true">S</span>
+            <img class="mark" src="{{ asset('assets/logo.png') }}" alt="" aria-hidden="true">
             <span>{{ $navShop?->name ?? 'Shop panel' }}</span>
         </a>
 

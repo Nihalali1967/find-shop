@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\Shop;
 use App\Models\User;
+use App\Services\Account\AccountDeletionService;
 use App\Services\Otp\OtpService;
 use App\Services\Sms\FakeSmsGateway;
 use Illuminate\Http\JsonResponse;
@@ -170,5 +171,31 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()?->delete();
 
         return response()->json(['data' => ['revoked' => true]]);
+    }
+
+    /**
+     * Permanently delete the authenticated user's account
+     *
+     * Removes the user, their conversations, notifications and all tokens. If the
+     * user owns a shop, the shop, its products and images are deleted as well.
+     *
+     * @bodyParam confirm boolean required Must be true. Example: true
+     * @bodyParam reason string optional Why the account is being deleted (max 500 chars). Example: Not using the app anymore
+     * @response 200 {
+     *   "data": {
+     *     "deleted": true
+     *   }
+     * }
+     */
+    public function deleteAccount(Request $request, AccountDeletionService $accounts): JsonResponse
+    {
+        $data = $request->validate([
+            'confirm' => ['required', 'accepted'],
+            'reason' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $accounts->deleteUser($request->user(), $data['reason'] ?? null, $request->ip());
+
+        return response()->json(['data' => ['deleted' => true]]);
     }
 }
