@@ -180,7 +180,8 @@ return [
         \Dedoc\Scramble\SecurityDocumentation\MiddlewareAuthSecurityStrategy::class,
         [
             'middleware' => ['auth:sanctum', 'auth:*'],
-            'scheme' => \Dedoc\Scramble\Support\Generator\SecurityScheme::http('bearer'),
+            // Scheme omitted on purpose: the strategy defaults to SecurityScheme::http('bearer'),
+            // and an object here makes `php artisan config:cache` fail (not serializable).
         ],
     ],
 ];
