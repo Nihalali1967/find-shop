@@ -71,8 +71,7 @@
         <span>{{ config('marketplace.brand') }} — product discovery and direct shop enquiry. No checkout in this release.</span>
         <span>
             <a href="{{ route('legal.privacy') }}">Privacy policy</a>
-            <span aria-hidden="true">·</span>
-            Demo data is fictional.
+            <span aria-hidden="true"></span>
         </span>
     </div>
 </footer>
