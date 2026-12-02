@@ -71,7 +71,8 @@
         <span>{{ config('marketplace.brand') }} — product discovery and direct shop enquiry. No checkout in this release.</span>
         <span>
             <a href="{{ route('legal.privacy') }}">Privacy policy</a>
-            <span aria-hidden="true"></span>
+            <span aria-hidden="true">·</span>
+            <a href="{{ route('account.delete') }}">Delete account</a>
         </span>
     </div>
 </footer>

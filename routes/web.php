@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\AccountDeletionController;
 use App\Http\Controllers\Web\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Web\Admin\ColorController as AdminColorController;
 use App\Http\Controllers\Web\Admin\DashboardController as AdminDashboardController;
@@ -38,6 +39,16 @@ Route::get('/privacy-policy', [LegalController::class, 'index'])->name('legal.pr
 Route::get('/privacy-policy/{audience}', [LegalController::class, 'show'])
     ->whereIn('audience', LegalController::AUDIENCES)
     ->name('legal.privacy.show');
+
+// Public account deletion: mobile number -> OTP -> delete (no login needed).
+Route::get('/delete-account', [AccountDeletionController::class, 'show'])->name('account.delete');
+Route::get('/delete-account/done', [AccountDeletionController::class, 'done'])->name('account.delete.done');
+Route::middleware('throttle:10,1')->group(function () {
+    Route::post('/delete-account/otp', [AccountDeletionController::class, 'requestOtp'])->name('account.delete.otp');
+    Route::post('/delete-account/resend', [AccountDeletionController::class, 'resendOtp'])->name('account.delete.resend');
+    Route::post('/delete-account/confirm', [AccountDeletionController::class, 'confirm'])->name('account.delete.confirm');
+    Route::post('/delete-account/cancel', [AccountDeletionController::class, 'cancel'])->name('account.delete.cancel');
+});
 
 /*
 |--------------------------------------------------------------------------

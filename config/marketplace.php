@@ -24,6 +24,7 @@ return [
         'shop_registration',
         'phone_change',
         'shop_claim',
+        'account_deletion',
     ],
 
     'products' => [

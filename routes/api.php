@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AccountDeletionController as ApiAccountDeletionController;
 use App\Http\Controllers\Api\V1\Admin\AdminController as ApiAdminController;
 use App\Http\Controllers\Api\V1\Admin\AuthController as ApiAdminAuthController;
 use App\Http\Controllers\Api\V1\AuthController as ApiAuthController;
@@ -18,6 +19,13 @@ Route::prefix('v1')->group(function () {
     */
     Route::post('/auth/otp/request', [ApiAuthController::class, 'requestOtp'])->name('api.auth.otp.request');
     Route::post('/auth/otp/verify', [ApiAuthController::class, 'verifyOtp'])->name('api.auth.otp.verify');
+
+    // Account deletion without a token: phone + OTP. Calling otp/request again resends the code.
+    Route::middleware('throttle:10,1')->group(function () {
+        Route::post('/account/delete/otp/request', [ApiAccountDeletionController::class, 'requestOtp']);
+        Route::post('/account/delete/otp/resend', [ApiAccountDeletionController::class, 'requestOtp']);
+        Route::post('/account/delete/confirm', [ApiAccountDeletionController::class, 'confirm']);
+    });
 
     Route::get('/privacy-policies', [ApiLegalController::class, 'privacyPolicies']);
     Route::get('/privacy-policies/{audience}', [ApiLegalController::class, 'privacyPolicy'])
