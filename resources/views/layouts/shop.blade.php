@@ -13,7 +13,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Shop panel') · {{ config('marketplace.brand') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
-    <link rel="stylesheet" href="{{ asset('assets/marketplace.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/marketplace.css').'?v='.@filemtime(public_path('assets/marketplace.css')) }}">
     @stack('head')
 </head>
 <body>
@@ -104,7 +104,7 @@
 </div>
 
 @include('partials.flash-data')
-<script src="{{ asset('assets/marketplace.js') }}" defer></script>
+<script src="{{ asset('assets/marketplace.js').'?v='.@filemtime(public_path('assets/marketplace.js')) }}" defer></script>
 @stack('scripts')
 </body>
 </html>
