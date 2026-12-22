@@ -12,14 +12,14 @@
     <link rel="stylesheet" href="{{ asset('assets/marketplace.css') }}">
     @stack('head')
 </head>
-<body class="admin-theme">
+<body class="panel-theme">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <div class="panel">
     <aside class="panel-side">
         <a class="brand" href="{{ route('admin.dashboard') }}">
             <img class="mark" src="{{ asset('assets/logo.png') }}" alt="" aria-hidden="true">
-            <span>Admin console</span>
+            <span class="brand-text"><span>{{ config('marketplace.brand') }}</span><span class="brand-sub">Admin console</span></span>
         </a>
 
         <nav class="panel-nav" aria-label="Admin">
@@ -45,7 +45,7 @@
             </a>
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
-                <button type="submit" style="all:unset;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;width:100%;cursor:pointer;font-size:.91rem;color:rgba(255,255,255,.78)">
+                <button type="submit" class="nav-btn">
                     <span class="ico" aria-hidden="true">⎋</span> Log out
                 </button>
             </form>
@@ -54,11 +54,12 @@
 
     <div class="panel-main">
         <header class="panel-top">
-            <h1>@yield('page-title', 'Dashboard')</h1>
+            <div class="title-wrap"><span class="crumb">Admin console</span><h1>@yield('page-title', 'Dashboard')</h1></div>
             <div class="spacer"></div>
             <div class="top-user">
                 <span>{{ auth('admin')->user()?->email }}</span>
                 <span class="badge badge-info">Administrator</span>
+                <span class="avatar" aria-hidden="true">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth('admin')->user()?->email ?? 'A', 0, 1)) }}</span>
             </div>
         </header>
 

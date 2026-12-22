@@ -23,7 +23,7 @@
     <aside class="panel-side">
         <a class="brand" href="{{ route('shop.dashboard') }}">
             <img class="mark" src="{{ asset('assets/logo.png') }}" alt="" aria-hidden="true">
-            <span>{{ $navShop?->name ?? 'Shop panel' }}</span>
+            <span class="brand-text"><span>{{ config('marketplace.brand') }}</span><span class="brand-sub">Shop panel</span></span>
         </a>
 
         <nav class="panel-nav" aria-label="Shop">
@@ -55,7 +55,7 @@
             </a>
             <form method="POST" action="{{ route('shop.logout') }}">
                 @csrf
-                <button type="submit" class="panel-logout" style="all:unset;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;width:100%;cursor:pointer;font-size:.91rem;color:rgba(255,255,255,.78)">
+                <button type="submit" class="nav-btn">
                     <span class="ico" aria-hidden="true">⎋</span> Log out
                 </button>
             </form>
@@ -64,11 +64,12 @@
 
     <div class="panel-main">
         <header class="panel-top">
-            <h1>@yield('page-title', 'Dashboard')</h1>
+            <div class="title-wrap"><span class="crumb">{{ $navShop?->name ?? 'Shop panel' }}</span><h1>@yield('page-title', 'Dashboard')</h1></div>
             <div class="spacer"></div>
             <div class="top-user">
                 <span>{{ auth()->user()?->phone }}</span>
                 <span class="badge badge-{{ $navShop?->status ?? 'inactive' }}">{{ ucfirst($navShop?->status ?? 'unknown') }}</span>
+                <span class="avatar" aria-hidden="true">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($navShop?->name ?? 'S', 0, 1)) }}</span>
             </div>
         </header>
 

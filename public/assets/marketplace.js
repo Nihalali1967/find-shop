@@ -576,3 +576,38 @@
         initStylingSelects();
     });
 })();
+
+/* v2: mobile filter drawer + share link */
+(function () {
+    "use strict";
+    document.addEventListener("DOMContentLoaded", function () {
+        var panel = document.querySelector("[data-filters]");
+        var backdrop = document.querySelector("[data-filters-backdrop]");
+        function setOpen(open) {
+            if (!panel) return;
+            panel.classList.toggle("is-open", open);
+            if (backdrop) backdrop.hidden = !open;
+            document.body.style.overflow = open ? "hidden" : "";
+        }
+        document.querySelectorAll("[data-filters-open]").forEach(function (b) {
+            b.addEventListener("click", function () { setOpen(true); });
+        });
+        document.querySelectorAll("[data-filters-close]").forEach(function (b) {
+            b.addEventListener("click", function () { setOpen(false); });
+        });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+
+        document.querySelectorAll("[data-share]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var url = window.location.href;
+                if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(url).then(function () {
+                        var old = btn.textContent; btn.textContent = "Link copied ✓";
+                        setTimeout(function () { btn.textContent = old; }, 1800);
+                    });
+                }
+            });
+        });
+    });
+})();

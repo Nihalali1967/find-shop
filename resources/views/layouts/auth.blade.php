@@ -15,6 +15,7 @@
             <img class="mark" src="{{ asset('assets/logo.png') }}" alt="" aria-hidden="true">
             <span>{{ config('marketplace.brand') }}</span>
         </a>
+        <span class="portal-tag">{{ request()->routeIs('shop.*') ? 'Shop owner' : (request()->routeIs('admin.*') ? 'Admin' : 'Customer') }}</span>
 
         @if (session('status'))
             <div class="alert alert-success mb-2" role="status">{{ session('status') }}</div>
