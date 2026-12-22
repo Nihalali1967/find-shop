@@ -9,8 +9,8 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $email = env('ADMIN_EMAIL', 'admin@example.com');
-        $password = env('ADMIN_PASSWORD', 'password');
+        $email = env('ADMIN_EMAIL', 'admin@gmail.com');
+        $password = env('ADMIN_PASSWORD', 'password@123');
 
         if (app()->environment('production') && $password === 'password') {
             $this->command?->warn('Skipped admin seeding: set ADMIN_PASSWORD before seeding production.');
